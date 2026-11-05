@@ -8,6 +8,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -18,7 +20,11 @@ public class Institution {
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id; 
+    @Size(min = 3, message = "institution name must contain at least 3 characters")
+    @NotBlank(message = "institution name cannot be empty")
     private String name; 
+    @Size(min = 3, message = "institution city name must contain at least 3 characters")
+    @NotBlank(message = "institution city cannot be empty")
     private String city;
 
     @OneToMany(mappedBy = "institution", cascade = CascadeType.ALL)
