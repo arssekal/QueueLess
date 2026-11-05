@@ -5,6 +5,8 @@ import java.time.LocalDateTime;
 import com.arssekal.QueueLess.enums.TicketStatus;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -20,11 +22,12 @@ public class Ticket {
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Long ticket_number;
+    private Long ticketNumber;
+    @Enumerated(EnumType.STRING)
     private TicketStatus status;
-    private String visitor_identifier;
-    private String tracking_token;
-    private LocalDateTime created_at;
+    private String visitorIdentifier;
+    private String trackingToken;
+    private LocalDateTime createdAt;
 
     @ManyToOne 
     @JoinColumn(name = "queue_id") // foreign key in Ticket table

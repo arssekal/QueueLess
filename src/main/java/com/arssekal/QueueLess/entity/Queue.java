@@ -2,10 +2,14 @@ package com.arssekal.QueueLess.entity;
 
 import java.util.List;
 
+import org.hibernate.annotations.ColumnDefault;
+
 import com.arssekal.QueueLess.enums.QueueStatus;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -22,8 +26,11 @@ public class Queue {
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Enumerated(EnumType.STRING)
     private QueueStatus status; 
-    private Long last_issued_number;
+
+    @ColumnDefault("0")
+    private Long lastIssuedNumber;
 
     @OneToOne
     @JoinColumn(name = "service_id")

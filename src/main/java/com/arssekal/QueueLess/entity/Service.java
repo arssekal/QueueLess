@@ -22,7 +22,7 @@ public class Service {
     private String description; 
     
     @ManyToOne
-    @JoinColumn(name ="instituion_id")
+    @JoinColumn(name ="institution_id")
     private Institution institution;
 
     @OneToOne (mappedBy = "service", cascade = CascadeType.ALL)
