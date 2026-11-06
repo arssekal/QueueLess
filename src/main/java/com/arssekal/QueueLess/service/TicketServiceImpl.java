@@ -34,7 +34,7 @@ public class TicketServiceImpl implements TicketService {
         Queue queue = queueRepository.findById(createTicketRequest.queueId)
                 .orElseThrow(() -> new RuntimeException("Queue not found"));
         
-        if(queue.getStatus() == QueueStatus.CLOSED) {
+        if(queue.getStatus() != QueueStatus.OPEN) {
             throw new RuntimeException("Queue is not open");
         }
         boolean ticketExists = ticketRepository.existsByQueue_IdAndVisitorIdentifierAndStatusIn(
