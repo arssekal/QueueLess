@@ -1,0 +1,15 @@
+package com.arssekal.QueueLess.repository;
+
+import java.util.Collection;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import com.arssekal.QueueLess.entity.Ticket;
+import com.arssekal.QueueLess.enums.TicketStatus;
+
+public interface TicketRepository extends JpaRepository<Ticket, Long>{
+    boolean existsByQueue_IdAndVisitorIdentifierAndStatusIn(
+        Long queueId,
+        String visitorIdentifier,
+        Collection<TicketStatus> statuses
+    );
+}
