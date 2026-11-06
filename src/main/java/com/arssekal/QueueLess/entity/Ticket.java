@@ -20,12 +20,19 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import jakarta.validation.constraints.NotNull;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity 
 @Getter 
 @Setter 
+@Builder 
+@NoArgsConstructor
+@AllArgsConstructor
 @Table (
     name = "ticket",
     uniqueConstraints = {
@@ -48,6 +55,7 @@ public class Ticket {
     @Column (nullable = false)
     @NotNull (message = "ticket status cannot be null")
     @Enumerated(EnumType.STRING)
+    @Builder.Default
     private TicketStatus status = TicketStatus.WAITING;
 
     @NotNull (message = "visitor identifier cannot be null")

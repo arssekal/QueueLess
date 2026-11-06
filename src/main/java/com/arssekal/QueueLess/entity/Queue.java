@@ -18,12 +18,14 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotNull;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
 @Entity 
 @Getter 
 @Setter 
+@Builder
 public class Queue {
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -32,6 +34,7 @@ public class Queue {
     @NotNull (message = "queue status cannot be empty")
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @Builder.Default
     private QueueStatus status = QueueStatus.OPEN; 
 
     @ColumnDefault("0")
