@@ -40,6 +40,7 @@ public class Queue {
     @ColumnDefault("0")
     @NotNull (message = "last issued number cannot be null") 
     @Column (nullable = false)
+    @Builder.Default
     private Long lastIssuedNumber = 0L;
 
     @OneToOne

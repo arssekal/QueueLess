@@ -1,9 +1,24 @@
 package com.arssekal.QueueLess.exception;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
+    @ExceptionHandler(QueueNotFoundException.class)
+    public ResponseEntity<String> handleQueueNotFoundException(QueueNotFoundException e) {
+        return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
+    }
 
-    
+    @ExceptionHandler(ActiveTicketExistsException.class)
+    public ResponseEntity<String> handleActiveTicketExistsException(ActiveTicketExistsException e) {
+        return new ResponseEntity<>(e.getMessage(), HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(QueueClosedException.class)
+    public ResponseEntity<String> handleQueueClosedException(QueueClosedException e) {
+        return new ResponseEntity<>(e.getMessage(), HttpStatus.CONFLICT);
+    }
 }

@@ -5,6 +5,9 @@ import com.arssekal.QueueLess.entity.Queue;
 import com.arssekal.QueueLess.entity.Ticket;
 import com.arssekal.QueueLess.enums.QueueStatus;
 import com.arssekal.QueueLess.enums.TicketStatus;
+import com.arssekal.QueueLess.exception.ActiveTicketExistsException;
+import com.arssekal.QueueLess.exception.QueueClosedException;
+import com.arssekal.QueueLess.exception.QueueNotFoundException;
 import com.arssekal.QueueLess.repository.QueueRepository;
 import com.arssekal.QueueLess.repository.TicketRepository;
 import java.util.UUID;
@@ -32,10 +35,10 @@ public class TicketServiceImpl implements TicketService {
     @Transactional 
     public TicketResponse createTicket(CreateTicketRequest createTicketRequest) {
         Queue queue = queueRepository.findById(createTicketRequest.queueId)
-                .orElseThrow(() -> new RuntimeException("Queue not found"));
+                .orElseThrow(() -> new QueueNotFoundException(createTicketRequest.queueId));
         
         if(queue.getStatus() != QueueStatus.OPEN) {
-            throw new RuntimeException("Queue is not open");
+            throw new QueueClosedException();
         }
         boolean ticketExists = ticketRepository.existsByQueue_IdAndVisitorIdentifierAndStatusIn(
             createTicketRequest.queueId,
@@ -43,7 +46,7 @@ public class TicketServiceImpl implements TicketService {
             List.of(TicketStatus.WAITING, TicketStatus.CALLED)
         );
         if(ticketExists) {
-            throw new RuntimeException("Visitor already has a ticket in the queue");
+            throw new ActiveTicketExistsException();
         }
         queue.setLastIssuedNumber(queue.getLastIssuedNumber() + 1);
 
