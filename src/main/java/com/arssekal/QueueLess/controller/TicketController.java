@@ -7,10 +7,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.arssekal.QueueLess.dto.CreateTicketRequest;
 import com.arssekal.QueueLess.dto.TicketResponse;
+import com.arssekal.QueueLess.dto.TicketTrackingResponse;
 import com.arssekal.QueueLess.service.TicketService;
 
 import jakarta.validation.Valid;
 
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -29,5 +32,9 @@ public class TicketController {
     public ResponseEntity<TicketResponse> createTicket(@Valid  @RequestBody CreateTicketRequest request) {        
         return new ResponseEntity<>(ticketService.createTicket(request), HttpStatus.CREATED);
     }
-    
+
+    @GetMapping("/{trackingToken}")
+    public ResponseEntity<TicketTrackingResponse> trackTicket(@PathVariable String trackingToken) {
+        return new ResponseEntity<>(ticketService.trackTicket(trackingToken), HttpStatus.OK);
+    }
 }

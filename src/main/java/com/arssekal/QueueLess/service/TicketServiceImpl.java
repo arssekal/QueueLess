@@ -1,6 +1,7 @@
 package com.arssekal.QueueLess.service;
 
 import com.arssekal.QueueLess.dto.TicketResponse;
+import com.arssekal.QueueLess.dto.TicketTrackingResponse;
 import com.arssekal.QueueLess.entity.Queue;
 import com.arssekal.QueueLess.entity.Ticket;
 import com.arssekal.QueueLess.enums.QueueStatus;
@@ -8,6 +9,7 @@ import com.arssekal.QueueLess.enums.TicketStatus;
 import com.arssekal.QueueLess.exception.ActiveTicketExistsException;
 import com.arssekal.QueueLess.exception.QueueClosedException;
 import com.arssekal.QueueLess.exception.QueueNotFoundException;
+import com.arssekal.QueueLess.exception.TicketNotFoundException;
 import com.arssekal.QueueLess.repository.QueueRepository;
 import com.arssekal.QueueLess.repository.TicketRepository;
 import java.util.UUID;
@@ -67,4 +69,18 @@ public class TicketServiceImpl implements TicketService {
                 .createdAt(savedTicket.getCreatedAt())
                 .build();
     }
+
+    @Override
+    public TicketTrackingResponse  trackTicket(String trackingToken) {
+        Ticket ticket = ticketRepository.findByTrackingToken(trackingToken)
+                .orElseThrow(() -> new TicketNotFoundException());
+
+        return TicketTrackingResponse.builder()
+                .queueId(ticket.getQueue().getId())
+                .ticketNumber(ticket.getTicketNumber())
+                .status(ticket.getStatus())
+                .createdAt(ticket.getCreatedAt())
+                .build();
+    }
+
 }
