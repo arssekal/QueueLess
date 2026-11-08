@@ -20,12 +20,16 @@ import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
 import lombok.Setter;
 
 @Entity 
 @Getter 
 @Setter 
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class Queue {
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -34,15 +34,15 @@ public class TicketServiceImpl implements TicketService {
     @Override 
     @Transactional 
     public TicketResponse createTicket(CreateTicketRequest createTicketRequest) {
-        Queue queue = queueRepository.findById(createTicketRequest.queueId)
-                .orElseThrow(() -> new QueueNotFoundException(createTicketRequest.queueId));
+        Queue queue = queueRepository.findById(createTicketRequest.queueId())
+                .orElseThrow(() -> new QueueNotFoundException(createTicketRequest.queueId()));
         
         if(queue.getStatus() != QueueStatus.OPEN) {
             throw new QueueClosedException();
         }
         boolean ticketExists = ticketRepository.existsByQueue_IdAndVisitorIdentifierAndStatusIn(
-            createTicketRequest.queueId,
-            createTicketRequest.visitorIdentifier,
+            createTicketRequest.queueId(),
+            createTicketRequest.visitorIdentifier(),
             List.of(TicketStatus.WAITING, TicketStatus.CALLED)
         );
         if(ticketExists) {
@@ -53,7 +53,7 @@ public class TicketServiceImpl implements TicketService {
         Ticket ticket = Ticket.builder()
                 .ticketNumber(queue.getLastIssuedNumber())
                 .trackingToken(UUID.randomUUID().toString())
-                .visitorIdentifier(createTicketRequest.visitorIdentifier)
+                .visitorIdentifier(createTicketRequest.visitorIdentifier())
                 .queue(queue)
                 .build();
         Ticket savedTicket = ticketRepository.save(ticket);
