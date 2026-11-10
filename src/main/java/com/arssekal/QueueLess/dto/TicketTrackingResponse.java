@@ -11,6 +11,7 @@ public record TicketTrackingResponse(
     Long queueId,
     Long ticketNumber,
     TicketStatus status,
-    LocalDateTime createdAt
+    LocalDateTime createdAt,
+    long peopleAhead
 ) {
 }

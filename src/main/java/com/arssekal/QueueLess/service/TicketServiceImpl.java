@@ -74,11 +74,22 @@ public class TicketServiceImpl implements TicketService {
     public TicketTrackingResponse  trackTicket(String trackingToken) {
         Ticket ticket = ticketRepository.findByTrackingToken(trackingToken)
                 .orElseThrow(() -> new TicketNotFoundException());
+            
+        long peopleAhead = 0;
+        
+        if(ticket.getStatus() == TicketStatus.WAITING) {
+            peopleAhead = ticketRepository.countByStatusAndQueueAndTicketNumberLessThan(
+                TicketStatus.WAITING,
+                ticket.getQueue(),
+                ticket.getTicketNumber()
+            );
+        }
 
         return TicketTrackingResponse.builder()
                 .queueId(ticket.getQueue().getId())
                 .ticketNumber(ticket.getTicketNumber())
                 .status(ticket.getStatus())
+                .peopleAhead(peopleAhead)
                 .createdAt(ticket.getCreatedAt())
                 .build();
     }

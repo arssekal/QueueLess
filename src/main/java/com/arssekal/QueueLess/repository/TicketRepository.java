@@ -4,6 +4,8 @@ import java.util.Collection;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.arssekal.QueueLess.entity.Queue;
 import com.arssekal.QueueLess.entity.Ticket;
 import com.arssekal.QueueLess.enums.TicketStatus;
 
@@ -13,6 +15,12 @@ public interface TicketRepository extends JpaRepository<Ticket, Long>{
         String visitorIdentifier,
         Collection<TicketStatus> statuses
     );
-
+    
     Optional<Ticket> findByTrackingToken(String trackingToken);
+
+    long countByStatusAndQueueAndTicketNumberLessThan(
+        TicketStatus status,
+        Queue queue,
+        long ticketNumber
+    );
 }
