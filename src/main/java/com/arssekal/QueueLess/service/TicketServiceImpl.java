@@ -93,5 +93,4 @@ public class TicketServiceImpl implements TicketService {
                 .createdAt(ticket.getCreatedAt())
                 .build();
     }
-
 }

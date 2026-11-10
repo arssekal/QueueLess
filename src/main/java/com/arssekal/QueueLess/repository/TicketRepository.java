@@ -1,6 +1,7 @@
 package com.arssekal.QueueLess.repository;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -22,5 +23,10 @@ public interface TicketRepository extends JpaRepository<Ticket, Long>{
         TicketStatus status,
         Queue queue,
         long ticketNumber
+    );
+
+    List<Ticket> findByQueueAndStatusOrderByTicketNumberAsc(
+        Queue queue,
+        TicketStatus status
     );
 }
