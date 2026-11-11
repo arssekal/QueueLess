@@ -8,7 +8,6 @@ import com.arssekal.QueueLess.dto.WaitingTicketResponse;
 import com.arssekal.QueueLess.entity.Queue;
 import com.arssekal.QueueLess.entity.Ticket;
 import com.arssekal.QueueLess.enums.TicketStatus;
-import com.arssekal.QueueLess.exception.ActiveTicketExistsException;
 import com.arssekal.QueueLess.exception.CalledTicketAlreadyExistsException;
 import com.arssekal.QueueLess.exception.NoWaitingTicketsException;
 import com.arssekal.QueueLess.exception.QueueNotFoundException;
@@ -29,7 +28,7 @@ public class QueueServiceImpl implements QueueService {
     
     @Override
     public List<WaitingTicketResponse> getWaitingTicketsForQueue(Long queueId) {
-        Queue queue = queueRepository.findById(queueId)
+        Queue queue = queueRepository.findQueueById(queueId)
                 .orElseThrow(() -> new QueueNotFoundException(queueId));
 
         List<Ticket> waitingTickets = ticketRepository.findByQueueAndStatusOrderByTicketNumberAsc(queue, TicketStatus.WAITING);

@@ -12,4 +12,6 @@ import jakarta.persistence.LockModeType;
 public interface QueueRepository extends JpaRepository<Queue, Long> {
     @Lock (LockModeType.PESSIMISTIC_WRITE)
     Optional<Queue> findById(Long queueId);
+
+    Optional<Queue> findQueueById(Long queueId);
 }
