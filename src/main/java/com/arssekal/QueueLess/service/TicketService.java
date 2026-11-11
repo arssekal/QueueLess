@@ -7,4 +7,6 @@ import com.arssekal.QueueLess.dto.CreateTicketRequest;
 public interface TicketService {
     TicketResponse  createTicket(CreateTicketRequest createTicketRequest);
     TicketTrackingResponse  trackTicket(String trackingToken);
+    void markTicketAsCompleted(Long ticketId);
+    void skipTicket(Long ticketId);
 }

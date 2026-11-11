@@ -7,6 +7,7 @@ import com.arssekal.QueueLess.entity.Ticket;
 import com.arssekal.QueueLess.enums.QueueStatus;
 import com.arssekal.QueueLess.enums.TicketStatus;
 import com.arssekal.QueueLess.exception.ActiveTicketExistsException;
+import com.arssekal.QueueLess.exception.InvalidTicketStatusException;
 import com.arssekal.QueueLess.exception.QueueClosedException;
 import com.arssekal.QueueLess.exception.QueueNotFoundException;
 import com.arssekal.QueueLess.exception.TicketNotFoundException;
@@ -92,5 +93,33 @@ public class TicketServiceImpl implements TicketService {
                 .peopleAhead(peopleAhead)
                 .createdAt(ticket.getCreatedAt())
                 .build();
+    }
+
+    @Override 
+    @Transactional 
+    public void markTicketAsCompleted(Long ticketId) {
+        Ticket ticket = ticketRepository.findById(ticketId)
+                .orElseThrow(() -> new TicketNotFoundException());
+
+        if(ticket.getStatus() != TicketStatus.CALLED) {
+            throw new InvalidTicketStatusException("Only called tickets can be marked as completed.");
+        }
+
+        ticket.setStatus(TicketStatus.COMPLETED);
+        ticketRepository.save(ticket);
+    }
+
+    @Override 
+    @Transactional 
+    public void skipTicket(Long ticketId) {
+        Ticket ticket = ticketRepository.findById(ticketId)
+                .orElseThrow(() -> new TicketNotFoundException());
+
+        if(ticket.getStatus() != TicketStatus.CALLED) {
+            throw new InvalidTicketStatusException("Only called tickets can be skipped.");
+        }
+
+        ticket.setStatus(TicketStatus.SKIPPED);
+        ticketRepository.save(ticket);
     }
 }

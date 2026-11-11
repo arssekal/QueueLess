@@ -13,6 +13,7 @@ import com.arssekal.QueueLess.service.TicketService;
 import jakarta.validation.Valid;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -36,5 +37,16 @@ public class TicketController {
     @GetMapping("/{trackingToken}")
     public ResponseEntity<TicketTrackingResponse> trackTicket(@PathVariable String trackingToken) {
         return new ResponseEntity<>(ticketService.trackTicket(trackingToken), HttpStatus.OK);
+    }
+    @PatchMapping("/{ticketId}/skip")
+    public ResponseEntity<Void> skipTicket(@PathVariable Long ticketId) {
+        ticketService.skipTicket(ticketId);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+
+    @PatchMapping("/{ticketId}/complete")
+    public ResponseEntity<Void> markTicketAsCompleted(@PathVariable Long ticketId) {
+        ticketService.markTicketAsCompleted(ticketId);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 }
