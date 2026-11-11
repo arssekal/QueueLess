@@ -5,4 +5,5 @@ import java.util.List;
 
 public interface QueueService {
     List<WaitingTicketResponse> getWaitingTicketsForQueue(Long queueId);
+    WaitingTicketResponse callNextTicket(Long queueId);
 }

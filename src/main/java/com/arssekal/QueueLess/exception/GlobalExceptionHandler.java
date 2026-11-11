@@ -26,4 +26,14 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleTicketNotFoundException(TicketNotFoundException e) {
         return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
     }
+
+    @ExceptionHandler(NoWaitingTicketsException.class)
+    public ResponseEntity<String> handleNoWaitingTicketsException(NoWaitingTicketsException e) {
+        return new ResponseEntity<>(e.getMessage(), HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(CalledTicketAlreadyExistsException.class)
+    public ResponseEntity<String> handleCalledTicketAlreadyExistsException(CalledTicketAlreadyExistsException e) {
+        return new ResponseEntity<>(e.getMessage(), HttpStatus.CONFLICT);
+    }
 }

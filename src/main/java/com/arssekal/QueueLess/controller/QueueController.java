@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 
 
 @RestController 
@@ -27,5 +28,9 @@ public class QueueController {
     public ResponseEntity<List<WaitingTicketResponse>> getWaitingTickets(@PathVariable Long queueId) {
         return new ResponseEntity<>(queueService.getWaitingTicketsForQueue(queueId), HttpStatus.OK);
     }
-    
+
+    @PostMapping("/{queueId}/call-next")
+    public ResponseEntity<WaitingTicketResponse> callNextTicket(@PathVariable Long queueId) {
+        return new ResponseEntity<>(queueService.callNextTicket(queueId), HttpStatus.OK);
+    }
 }

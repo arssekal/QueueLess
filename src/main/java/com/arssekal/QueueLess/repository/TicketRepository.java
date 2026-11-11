@@ -19,6 +19,13 @@ public interface TicketRepository extends JpaRepository<Ticket, Long>{
     
     Optional<Ticket> findByTrackingToken(String trackingToken);
 
+    Optional<Ticket> findFirstByQueueAndStatusOrderByTicketNumberAsc(
+        Queue queue,
+        TicketStatus status
+    );
+
+    boolean existsByQueueAndStatus(Queue queue, TicketStatus status);
+
     long countByStatusAndQueueAndTicketNumberLessThan(
         TicketStatus status,
         Queue queue,
