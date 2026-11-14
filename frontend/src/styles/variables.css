@@ -1,0 +1,65 @@
+
+:root {
+  /* Brand */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-light: #eff6ff;
+
+  /* Text */
+  --color-text: #101828;
+  --color-text-muted: #667085;
+
+  /* Surfaces */
+  --color-background: #f7f9fc;
+  --color-surface: #ffffff;
+  --color-border: #e4e7ec;
+
+  /* Semantic status colors */
+  --color-success: #067647;
+  --color-success-bg: #ecfdf3;
+
+  --color-warning: #b54708;
+  --color-warning-bg: #fffaeb;
+
+  --color-error: #b42318;
+  --color-error-bg: #fef3f2;
+
+  --color-disabled: #98a2b3;
+
+  /* Typography */
+  --font-family: Inter, system-ui, sans-serif;
+
+  --font-size-xs: 0.75rem;   /* 12px */
+  --font-size-sm: 0.875rem;  /* 14px */
+  --font-size-base: 1rem;    /* 16px */
+  --font-size-lg: 1.125rem;  /* 18px */
+  --font-size-xl: 1.5rem;    /* 24px */
+  --font-size-2xl: 2rem;     /* 32px */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Spacing: 4px scale */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+
+  /* Border radius */
+  --radius-sm: 0.5rem;    /* 8px */
+  --radius-md: 0.75rem;   /* 12px */
+  --radius-lg: 1rem;      /* 16px */
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgb(16 24 40 / 8%);
+  --shadow-md: 0 4px 12px rgb(16 24 40 / 10%);
+
+  /* Layout */
+  --visitor-max-width: 390px;
+  --sidebar-width: 258px;
+}
