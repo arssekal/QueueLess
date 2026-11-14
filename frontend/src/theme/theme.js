@@ -1,4 +1,3 @@
-
 import { createTheme } from "@mui/material/styles";
 
 const theme = createTheme({
@@ -51,9 +50,18 @@ const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          minHeight: 44,
+          minHeight: 48,
           borderRadius: 12,
-          paddingInline: 20,
+          padding: "12px 24px",
+          fontSize: "0.95rem",
+          fontWeight: 600,
+          textTransform: "none",
+        },
+        containedPrimary: {
+          boxShadow: "0 4px 12px rgba(37, 99, 235, 0.18)",
+          "&:hover": {
+            boxShadow: "0 6px 16px rgba(37, 99, 235, 0.25)",
+          },
         },
       },
     },
@@ -65,11 +73,38 @@ const theme = createTheme({
       },
     },
 
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          minHeight: 52,
+          borderRadius: 12,
+          backgroundColor: "#FFFFFF",
+          "& .MuiOutlinedInput-notchedOutline": {
+            borderColor: "#E4E7EC",
+          },
+          "&:hover .MuiOutlinedInput-notchedOutline": {
+            borderColor: "#98A2B3",
+          },
+        },
+      },
+    },
+
     MuiCard: {
       styleOverrides: {
         root: {
-          borderRadius: 16,
-          boxShadow: "0 4px 12px rgba(16,24,40,0.08)",
+          borderRadius: 20,
+          border: "1px solid #E4E7EC",
+          boxShadow: "0 8px 32px rgba(16, 24, 40, 0.06)",
+        },
+      },
+    },
+
+    MuiChip: {
+      styleOverrides: {
+        root: {
+          borderRadius: 8,
+          fontWeight: 600,
+          fontSize: "0.75rem",
         },
       },
     },
