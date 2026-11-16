@@ -1,16 +1,11 @@
-import { Typography } from "@mui/material";
+
 import VisitorLayout from "./components/layout/VisitorLayout";
+import GetTicketPage from "./features/visitor/pages/GetTicketPage";
 
 function App() {
   return (
     <VisitorLayout>
-      <Typography variant="h6" fontWeight={700}>
-        Select Institution
-      </Typography>
-
-      <Typography color="text.secondary" sx={{ mt: 2 }}>
-        Institution and service selection will go here.
-      </Typography>
+      <GetTicketPage />
     </VisitorLayout>
   );
 }
