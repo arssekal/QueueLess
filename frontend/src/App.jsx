@@ -1,11 +1,10 @@
-
 import VisitorLayout from "./components/layout/VisitorLayout";
-import GetTicketPage from "./features/visitor/pages/GetTicketPage";
+import TicketConfirmationPage from "./features/visitor/pages/TicketConfirmationPage";
 
 function App() {
   return (
     <VisitorLayout>
-      <GetTicketPage />
+      <TicketConfirmationPage />
     </VisitorLayout>
   );
 }
