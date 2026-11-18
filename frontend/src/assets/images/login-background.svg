@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Subtle QueueLess dashboard-themed login background">
+<defs>
+ <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F5FAFF"/><stop offset=".6" stop-color="#F9FBFF"/><stop offset="1" stop-color="#ECF5FF"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#DDEEFF"/><stop offset="1" stop-color="#A9D2FF"/></linearGradient>
+ <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF" stop-opacity=".88"/><stop offset="1" stop-color="#ECF6FF" stop-opacity=".88"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#4C8DD5" flood-opacity=".1"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#base)"/>
+<path d="M0 0H440C260 124 163 158 0 200Z" fill="#DBECFF" opacity=".6"/>
+<path d="M1600 0H1390C1495 92 1530 130 1600 146Z" fill="#D3E8FF" opacity=".65"/>
+<path d="M0 755C210 704 297 933 602 850C863 779 932 700 1179 764C1360 810 1460 714 1600 668V900H0Z" fill="#D6EAFE" opacity=".83"/>
+<path d="M0 814C250 722 342 915 611 883C842 856 1034 805 1220 861C1395 909 1514 798 1600 769V900H0Z" fill="#BBD9FC" opacity=".5"/>
+<!-- Left: analytics card -->
+<g transform="translate(70 170)" opacity=".76" filter="url(#shadow)">
+ <rect width="315" height="192" rx="25" fill="url(#card)" stroke="#A9CCF7" stroke-width="2"/>
+ <path d="M0 25Q0 0 25 0H290Q315 0 315 25V44H0Z" fill="#BBDCFD"/>
+ <circle cx="24" cy="22" r="5" fill="white"/><circle cx="43" cy="22" r="5" fill="white"/><circle cx="62" cy="22" r="5" fill="white"/>
+ <path d="M28 144C57 139 67 101 100 115S147 154 176 127S214 91 237 95" fill="none" stroke="#77AEEB" stroke-width="5" stroke-linecap="round"/>
+ <rect x="252" y="120" width="16" height="41" rx="4" fill="#AED4FB"/><rect x="275" y="93" width="16" height="68" rx="4" fill="#91C1F5"/>
+ <path d="M27 166H291" stroke="#D4E8FD" stroke-width="2"/>
+</g>
+<!-- Left: waiting queue -->
+<g transform="translate(35 413)" opacity=".7" filter="url(#shadow)">
+ <rect width="350" height="215" rx="24" fill="url(#card)" stroke="#A9CCF7" stroke-width="2"/>
+ <rect x="21" y="21" width="308" height="43" rx="12" fill="#E1F0FF"/>
+ <g fill="#8DBFF7"><circle cx="45" cy="43" r="9"/><path d="M30 60q0-17 15-17t15 17"/></g>
+ <rect x="76" y="35" width="115" height="12" rx="6" fill="#B9D9FA"/><rect x="249" y="34" width="60" height="15" rx="8" fill="#83B7F3"/>
+ <g fill="#A6CCF4"><circle cx="45" cy="106" r="9"/><path d="M30 123q0-17 15-17t15 17"/><circle cx="45" cy="169" r="9"/><path d="M30 186q0-17 15-17t15 17"/></g>
+ <g fill="#D1E5FB"><rect x="76" y="99" width="115" height="12" rx="6"/><rect x="249" y="98" width="60" height="15" rx="8"/><rect x="76" y="162" width="115" height="12" rx="6"/><rect x="249" y="161" width="60" height="15" rx="8"/></g>
+</g>
+<!-- Right: queue status card -->
+<g transform="translate(1240 179)" opacity=".7" filter="url(#shadow)">
+ <rect width="290" height="168" rx="24" fill="url(#card)" stroke="#A9CCF7" stroke-width="2"/>
+ <g fill="#89BAF2"><circle cx="61" cy="63" r="16"/><circle cx="111" cy="63" r="16"/><circle cx="160" cy="63" r="16"/><path d="M36 117q0-33 25-33t25 33ZM86 117q0-33 25-33t25 33ZM135 117q0-33 25-33t25 33Z"/></g>
+ <path d="M209 54h55M209 77h40M209 100h51" stroke="#C6DFF9" stroke-width="10" stroke-linecap="round"/>
+</g>
+<!-- Right: analytics dashboard -->
+<g transform="translate(1215 404)" opacity=".75" filter="url(#shadow)">
+ <rect width="330" height="229" rx="25" fill="url(#card)" stroke="#A9CCF7" stroke-width="2"/>
+ <circle cx="79" cy="83" r="47" fill="none" stroke="#D4E8FC" stroke-width="24"/>
+ <path d="M79 36a47 47 0 0 1 47 47" fill="none" stroke="#86BBF1" stroke-width="24"/>
+ <path d="M167 34v100" stroke="#D8EAFB" stroke-width="2"/>
+ <rect x="194" y="100" width="17" height="34" rx="4" fill="#B7D8FA"/><rect x="222" y="79" width="17" height="55" rx="4" fill="#A6CEFA"/><rect x="250" y="60" width="17" height="74" rx="4" fill="#93C3F5"/><rect x="278" y="39" width="17" height="95" rx="4" fill="#80B4EC"/>
+ <g fill="#BDDDFC"><circle cx="39" cy="172" r="9"/><circle cx="39" cy="197" r="9"/><rect x="58" y="165" width="210" height="13" rx="7"/><rect x="58" y="190" width="168" height="13" rx="7"/></g>
+</g>
+<!-- Small ticket motifs -->
+<g transform="translate(335 680) rotate(-20)" opacity=".65"><path d="M0 15Q0 0 15 0H113V17Q95 26 113 35V52H15Q0 52 0 37V30Q16 26 0 22Z" fill="#EAF5FF" stroke="#8CBDF4" stroke-width="4"/><path d="M83 5V46" stroke="#8CBDF4" stroke-width="3" stroke-dasharray="6 6"/></g>
+<g transform="translate(1280 693) rotate(12)" opacity=".55"><path d="M0 15Q0 0 15 0H113V17Q95 26 113 35V52H15Q0 52 0 37V30Q16 26 0 22Z" fill="#EAF5FF" stroke="#8CBDF4" stroke-width="4"/><path d="M83 5V46" stroke="#8CBDF4" stroke-width="3" stroke-dasharray="6 6"/></g>
+<!-- Intentionally empty center for the form -->
+</svg>

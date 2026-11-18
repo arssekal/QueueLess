@@ -6,6 +6,10 @@ import GetTicketPage from "./features/visitor/pages/GetTicketPage";
 import TicketConfirmationPage from "./features/visitor/pages/TicketConfirmationPage";
 import TicketTrackingPage from "./features/visitor/pages/TicketTrackingPage";
 
+import EmployeeLayout from "./components/layout/EmployeeLayout";
+import DashboardPage from "./features/employee/pages/DashboardPage";
+import LoginPage from "./features/employee/pages/LoginPage";
+
 function App() {
   return (
     <BrowserRouter>
@@ -23,6 +27,12 @@ function App() {
             element={<TicketTrackingPage />}
           />
         </Route>
+
+        <Route path="employee" element={<EmployeeLayout />}>
+          <Route path="dashboard" element={<DashboardPage />} />
+        </Route>
+
+        <Route path="/employee/login" element={<LoginPage />} />
       </Routes>
     </BrowserRouter>
   );
