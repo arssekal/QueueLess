@@ -10,6 +10,8 @@ import TicketCard from "../components/TicketCard";
 import TicketInfoCard from "../components/TicketInfoCard";
 import TicketSuccessAlert from "../components/TicketSuccessAlert";
 
+import { useNavigate } from "react-router-dom";
+
 const mockTicket = {
   ticketNumber: "A-006",
   status: "WAITING",
@@ -20,6 +22,7 @@ const mockTicket = {
 
 function TicketConfirmationPage({ ticket = mockTicket }) {
   const [message, setMessage] = useState("");
+  const navigate = useNavigate();
 
   const trackingUrl = `${window.location.origin}/ticket/${ticket.trackingToken}`;
 
@@ -30,6 +33,10 @@ function TicketConfirmationPage({ ticket = mockTicket }) {
     } catch {
       setMessage("Unable to copy the tracking link.");
     }
+  }
+
+  function handleTrackTicket() {
+    navigate(`/ticket/${encodeURIComponent(ticket.trackingToken)}`);
   }
 
   return (
@@ -56,7 +63,7 @@ function TicketConfirmationPage({ ticket = mockTicket }) {
           fullWidth
           size="large"
           startIcon={<TrendingUpRoundedIcon />}
-          onClick={() => setMessage("Live tracking will be implemented next.")}
+          onClick={handleTrackTicket}
           sx={{ py: 1.8, fontSize: "1rem" }}
         >
           Track My Ticket
