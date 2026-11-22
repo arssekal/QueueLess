@@ -4,23 +4,48 @@ import { Box, Paper, Stack, Typography, Grid } from "@mui/material";
 import QueueSelector from "../components/QueueSelector";
 import InstitutionInfo from "../components/InstitutionInfo";
 import QueueStatusControl from "../components/QueueStatusControl";
+import StatsCard from "../components/StatsCard";
+import CurrentlyCalled from "../components/CurrentlyCalled";
+import TicketActions from "../components/TicketActions";
 
 // Mock data for UI development
+
 const initialQueues = [
   {
     id: 1,
     name: "Registrar — Document Request",
     status: "OPEN",
+    stats: {
+      waiting: 12,
+      completed: 28,
+      skipped: 3,
+    },
+    currentlyCalled: {
+      ticketNumber: "A-006",
+      status: "CALLED",
+    },
   },
   {
     id: 2,
     name: "Student Certificates",
     status: "CLOSED",
+    stats: {
+      waiting: 4,
+      completed: 15,
+      skipped: 2,
+    },
+    currentlyCalled: null,
   },
   {
     id: 3,
     name: "Payment Services",
     status: "OPEN",
+    stats: {
+      waiting: 7,
+      completed: 21,
+      skipped: 1,
+    },
+    currentlyCalled: null,
   },
 ];
 
@@ -87,6 +112,50 @@ function DashboardPage() {
             />
           )}
         </Box>
+      </Paper>
+
+      {/* Statistics for the selected queue */}
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "1fr",
+            sm: "repeat(2, minmax(0, 1fr))",
+            lg: "repeat(3, minmax(0, 1fr))",
+          },
+          gap: 3,
+        }}
+      >
+        <StatsCard type="waiting" value={selectedQueue?.stats.waiting ?? 0} />
+
+        <StatsCard
+          type="completed"
+          value={selectedQueue?.stats.completed ?? 0}
+        />
+
+        <StatsCard type="skipped" value={selectedQueue?.stats.skipped ?? 0} />
+      </Box>
+
+      <Paper
+        elevation={0}
+        sx={{
+          p: 3,
+          border: "1px solid",
+          borderColor: "divider",
+          borderRadius: 3,
+        }}
+      >
+        <Stack spacing={3}>
+          <CurrentlyCalled ticket={selectedQueue?.currentlyCalled ?? null} />
+
+          <TicketActions
+            currentlyCalled={selectedQueue?.currentlyCalled ?? null}
+            hasWaitingTickets={(selectedQueue?.stats?.waiting ?? 0) > 0}
+            onCallNext={() => console.log("Demo: Call Next")}
+            onComplete={() => console.log("Demo: Complete")}
+            onSkip={() => console.log("Demo: Skip")}
+          />
+        </Stack>
       </Paper>
 
       <Typography color="text.secondary">
