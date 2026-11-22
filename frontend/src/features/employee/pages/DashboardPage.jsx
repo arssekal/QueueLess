@@ -59,29 +59,34 @@ function DashboardPage() {
           borderRadius: 3,
         }}
       >
-        <Grid container spacing={3} alignItems="end">
-          <Grid size={{ xs: 12, lg: 3 }}>
-            <InstitutionInfo institutionName="State University" />
-          </Grid>
+        <Box
+          sx={{
+            display: "grid",
+            width: "100%",
+            gridTemplateColumns: {
+              xs: "minmax(0, 1fr)",
+              lg: "minmax(0, 1fr) minmax(0, 1.4fr) minmax(275px, 1fr)",
+            },
+            gap: 3,
+            alignItems: "end",
+          }}
+        >
+          <InstitutionInfo institutionName="State University" />
 
-          <Grid size={{ xs: 12, lg: 4 }}>
-            <QueueSelector
-              queues={queues}
-              value={selectedQueueId}
-              onChange={setSelectedQueueId}
+          <QueueSelector
+            queues={queues}
+            value={selectedQueueId}
+            onChange={setSelectedQueueId}
+          />
+
+          {selectedQueue && (
+            <QueueStatusControl
+              key={selectedQueue.id}
+              status={selectedQueue.status}
+              onStatusChange={handleStatusChange}
             />
-          </Grid>
-
-          <Grid size={{ xs: 12, lg: 5 }}>
-            {selectedQueue && (
-              <QueueStatusControl
-                key={selectedQueue.id}
-                status={selectedQueue.status}
-                onStatusChange={handleStatusChange}
-              />
-            )}
-          </Grid>
-        </Grid>
+          )}
+        </Box>
       </Paper>
 
       <Typography color="text.secondary">

@@ -1,5 +1,4 @@
 import { useState } from "react";
-
 import {
   Box,
   Button,
@@ -9,7 +8,6 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
-  Stack,
   Typography,
 } from "@mui/material";
 
@@ -31,74 +29,61 @@ function QueueStatusControl({ status, onStatusChange, disabled = false }) {
   return (
     <>
       <Box sx={{ width: "100%", minWidth: 0 }}>
-        <Stack spacing={1.5} sx={{ width: "100%" }}>
-          {/* Label */}
-          <Typography fontWeight={700}>Queue Status</Typography>
+        <Typography fontWeight={700} sx={{ mb: 1.5 }}>
+          Queue Status
+        </Typography>
 
-          {/* Status and action */}
-          <Stack
-            direction="row"
-            alignItems="center"
-            justifyContent="space-between"
-            spacing={2}
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            width: "100%",
+            minWidth: 0,
+            minHeight: 52,
+            gap: 2,
+          }}
+        >
+          <Chip
+            icon={<CircleIcon />}
+            label={isOpen ? "OPEN" : "CLOSED"}
             sx={{
-              width: "100%",
-              minHeight: 52,
-              minWidth: 0,
+              flexShrink: 0,
+              height: 38,
+              borderRadius: "999px",
+              fontWeight: 700,
+              bgcolor: isOpen ? "#D1F5DD" : "#FEE4E2",
+              color: isOpen ? "#067647" : "#B42318",
+              "& .MuiChip-icon": {
+                color: "inherit",
+                fontSize: 11,
+                ml: 1.5,
+              },
+            }}
+          />
+
+          <Button
+            variant="outlined"
+            color={isOpen ? "error" : "success"}
+            startIcon={
+              isOpen ? <PauseCircleOutlinedIcon /> : <PlayCircleOutlinedIcon />
+            }
+            disabled={disabled}
+            onClick={() => setDialogOpen(true)}
+            sx={{
+              ml: "auto", // Push button to the right edge
+              flexShrink: 0,
+              minWidth: 145,
+              minHeight: 44,
+              borderRadius: 2,
+              fontWeight: 700,
+              whiteSpace: "nowrap",
             }}
           >
-            {/* Status badge */}
-            <Chip
-              icon={<CircleIcon />}
-              label={isOpen ? "OPEN" : "CLOSED"}
-              sx={{
-                flexShrink: 0,
-                height: 38,
-                borderRadius: "999px",
-                fontWeight: 700,
-                fontSize: "0.85rem",
-
-                bgcolor: isOpen ? "#D1F5DD" : "#FEE4E2",
-                color: isOpen ? "#067647" : "#B42318",
-
-                "& .MuiChip-icon": {
-                  color: "inherit",
-                  fontSize: 11,
-                  ml: 1.5,
-                },
-
-                "& .MuiChip-label": {
-                  px: 1.5,
-                },
-              }}
-            />
-
-            {/* Open / Close button */}
-            <Button
-              variant="outlined"
-              color={isOpen ? "error" : "success"}
-              startIcon={
-                isOpen ? <PauseCircleOutlinedIcon /> : <PlayCircleOutlinedIcon />
-              }
-              disabled={disabled}
-              onClick={() => setDialogOpen(true)}
-              sx={{
-                flexShrink: 0,
-                minWidth: 145,
-                minHeight: 44,
-                borderRadius: 2,
-                fontWeight: 700,
-                textTransform: "none",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {isOpen ? "Close Queue" : "Open Queue"}
-            </Button>
-          </Stack>
-        </Stack>
+            {isOpen ? "Close Queue" : "Open Queue"}
+          </Button>
+        </Box>
       </Box>
 
-      {/* Confirmation dialog */}
       <Dialog
         open={dialogOpen}
         onClose={() => setDialogOpen(false)}
