@@ -7,6 +7,7 @@ import QueueStatusControl from "../components/QueueStatusControl";
 import StatsCard from "../components/StatsCard";
 import CurrentlyCalled from "../components/CurrentlyCalled";
 import TicketActions from "../components/TicketActions";
+import WaitingQueueTable from "../components/WaitingQueueTable";
 
 // Mock data for UI development
 
@@ -24,6 +25,7 @@ const initialQueues = [
       ticketNumber: "A-006",
       status: "CALLED",
     },
+    waitingTickets: createMockWaitingTickets("A", 7, 12),
   },
   {
     id: 2,
@@ -35,6 +37,7 @@ const initialQueues = [
       skipped: 2,
     },
     currentlyCalled: null,
+    waitingTickets: createMockWaitingTickets("B", 1, 4),
   },
   {
     id: 3,
@@ -46,8 +49,23 @@ const initialQueues = [
       skipped: 1,
     },
     currentlyCalled: null,
+    waitingTickets: createMockWaitingTickets("C", 1, 7),
   },
 ];
+
+function createMockWaitingTickets(prefix, firstNumber, count) {
+  return Array.from({ length: count }, (_, index) => {
+    const number = firstNumber + index;
+
+    return {
+      id: `${prefix}-${number}`,
+      ticketNumber: number,
+      displayNumber: `${prefix}-${String(number).padStart(3, "0")}`,
+      status: "WAITING",
+      createdAt: new Date(2026, 10, 22, 10, 24 + index * 2).toISOString(),
+    };
+  });
+}
 
 function DashboardPage() {
   const [queues, setQueues] = useState(initialQueues);
@@ -136,31 +154,34 @@ function DashboardPage() {
         <StatsCard type="skipped" value={selectedQueue?.stats.skipped ?? 0} />
       </Box>
 
-      <Paper
-        elevation={0}
+      {/* Queue management area */}
+      <Box
         sx={{
-          p: 3,
-          border: "1px solid",
-          borderColor: "divider",
-          borderRadius: 3,
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "minmax(0, 1fr)",
+            lg: "repeat(2, minmax(0, 1fr))",
+          },
+          gap: 3,
+          alignItems: "stretch",
         }}
       >
-        <Stack spacing={3}>
+        {/* Left: Currently called and actions */}
+        <Stack spacing={2}>
           <CurrentlyCalled ticket={selectedQueue?.currentlyCalled ?? null} />
 
           <TicketActions
             currentlyCalled={selectedQueue?.currentlyCalled ?? null}
-            hasWaitingTickets={(selectedQueue?.stats?.waiting ?? 0) > 0}
+            hasWaitingTickets={(selectedQueue?.waitingTickets?.length ?? 0) > 0}
             onCallNext={() => console.log("Demo: Call Next")}
             onComplete={() => console.log("Demo: Complete")}
             onSkip={() => console.log("Demo: Skip")}
           />
         </Stack>
-      </Paper>
 
-      <Typography color="text.secondary">
-        Managing: {selectedQueue?.name ?? "No queue selected"}
-      </Typography>
+        {/* Right: FIFO waiting list */}
+        <WaitingQueueTable tickets={selectedQueue?.waitingTickets ?? []} />
+      </Box>
     </Stack>
   );
 }
