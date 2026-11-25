@@ -81,6 +81,84 @@ function DashboardPage() {
     );
   }
 
+  function handleCallNext() {
+    setQueues((previous) =>
+      previous.map((queue) => {
+        if (queue.id !== selectedQueueId) return queue;
+
+        // Only one ticket can be CALLED at a time.
+        if (queue.currentlyCalled?.status === "CALLED") {
+          return queue;
+        }
+
+        const waiting = queue.waitingTickets
+          .filter((ticket) => ticket.status === "WAITING")
+          .sort((a, b) => a.ticketNumber - b.ticketNumber);
+
+        if (waiting.length === 0) return queue;
+
+        const nextTicket = waiting[0];
+
+        return {
+          ...queue,
+          currentlyCalled: {
+            ...nextTicket,
+            status: "CALLED",
+          },
+          waitingTickets: queue.waitingTickets.filter(
+            (ticket) => ticket.id !== nextTicket.id,
+          ),
+          stats: {
+            ...queue.stats,
+            waiting: waiting.length - 1,
+          },
+        };
+      }),
+    );
+  }
+
+  function handleComplete() {
+    setQueues((previous) =>
+      previous.map((queue) => {
+        if (queue.id !== selectedQueueId) return queue;
+
+        if (queue.currentlyCalled?.status !== "CALLED") {
+          return queue;
+        }
+
+        return {
+          ...queue,
+          currentlyCalled: null,
+          stats: {
+            ...queue.stats,
+            completed: queue.stats.completed + 1,
+          },
+        };
+      }),
+    );
+  }
+
+  function handleSkip() {
+    setQueues((previous) =>
+      previous.map((queue) => {
+        if (queue.id !== selectedQueueId) return queue;
+
+        if (queue.currentlyCalled?.status !== "CALLED") {
+          return queue;
+        }
+
+        return {
+          ...queue,
+          currentlyCalled: null,
+          stats: {
+            ...queue.stats,
+            skipped: queue.stats.skipped + 1,
+          },
+        };
+      }),
+    );
+  }
+
   return (
     <Stack spacing={3}>
       <Box>
@@ -173,9 +251,9 @@ function DashboardPage() {
           <TicketActions
             currentlyCalled={selectedQueue?.currentlyCalled ?? null}
             hasWaitingTickets={(selectedQueue?.waitingTickets?.length ?? 0) > 0}
-            onCallNext={() => console.log("Demo: Call Next")}
-            onComplete={() => console.log("Demo: Complete")}
-            onSkip={() => console.log("Demo: Skip")}
+            onCallNext={handleCallNext}
+            onComplete={handleComplete}
+            onSkip={handleSkip}
           />
         </Stack>
 
