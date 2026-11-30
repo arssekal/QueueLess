@@ -4,7 +4,7 @@ import CampaignOutlinedIcon from "@mui/icons-material/CampaignOutlined";
 import VolumeUpOutlinedIcon from "@mui/icons-material/VolumeUpOutlined";
 import ConfirmationNumberOutlinedIcon from "@mui/icons-material/ConfirmationNumberOutlined";
 
-function CurrentlyCalled({ ticket = null }) {
+function CurrentlyCalled({ ticket = null, actions = null }) {
   const hasCalledTicket = ticket?.status === "CALLED";
 
   return (
@@ -18,7 +18,7 @@ function CurrentlyCalled({ ticket = null }) {
         borderRadius: 3,
       }}
     >
-      <Stack spacing={3}>
+      <Stack spacing={3} sx={{ height: "100%" }}>
         <Stack direction="row" alignItems="flex-start" spacing={1.5}>
           <Box
             sx={{
@@ -78,7 +78,7 @@ function CurrentlyCalled({ ticket = null }) {
                 textAlign: "center",
               }}
             >
-              {ticket.ticketNumber}
+              {ticket.displayNumber ?? ticket.ticketNumber}
             </Typography>
 
             <Chip
@@ -125,6 +125,7 @@ function CurrentlyCalled({ ticket = null }) {
             </Typography>
           </Box>
         )}
+        {actions && <Box sx={{ mt: "auto", pt: 1 }}>{actions}</Box>}
       </Stack>
     </Paper>
   );

@@ -22,7 +22,9 @@ const initialQueues = [
       skipped: 3,
     },
     currentlyCalled: {
-      ticketNumber: "A-006",
+      id: "A-6",
+      ticketNumber: 6,
+      displayNumber: "A-006",
       status: "CALLED",
     },
     waitingTickets: createMockWaitingTickets("A", 7, 12),
@@ -244,20 +246,23 @@ function DashboardPage() {
           alignItems: "stretch",
         }}
       >
-        {/* Left: Currently called and actions */}
-        <Stack spacing={2}>
-          <CurrentlyCalled ticket={selectedQueue?.currentlyCalled ?? null} />
+        {/* Left: Currently Called + Actions */}
+        <CurrentlyCalled
+          ticket={selectedQueue?.currentlyCalled ?? null}
+          actions={
+            <TicketActions
+              currentlyCalled={selectedQueue?.currentlyCalled ?? null}
+              hasWaitingTickets={
+                (selectedQueue?.waitingTickets?.length ?? 0) > 0
+              }
+              onCallNext={handleCallNext}
+              onComplete={handleComplete}
+              onSkip={handleSkip}
+            />
+          }
+        />
 
-          <TicketActions
-            currentlyCalled={selectedQueue?.currentlyCalled ?? null}
-            hasWaitingTickets={(selectedQueue?.waitingTickets?.length ?? 0) > 0}
-            onCallNext={handleCallNext}
-            onComplete={handleComplete}
-            onSkip={handleSkip}
-          />
-        </Stack>
-
-        {/* Right: FIFO waiting list */}
+        {/* Right: FIFO Waiting Queue */}
         <WaitingQueueTable tickets={selectedQueue?.waitingTickets ?? []} />
       </Box>
     </Stack>
