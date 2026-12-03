@@ -21,12 +21,56 @@ import NotificationsNoneRoundedIcon from "@mui/icons-material/NotificationsNoneR
 
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 
+import { useOutletContext } from "react-router-dom";
+import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
+import { Button, Alert, Snackbar } from "@mui/material";
+
 const drawerWidth = 260;
 
 function EmployeeLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+
+  const employee = useOutletContext();
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState("");
+
+  async function handleLogout() {
+    setLoggingOut(true);
+    setLogoutError("");
+
+    try {
+      // Obtain a fresh CSRF token for the current session.
+      const csrfResponse = await fetch("/api/auth/csrf", {
+        credentials: "include",
+      });
+
+      if (!csrfResponse.ok) {
+        throw new Error("Unable to get CSRF token");
+      }
+
+      const csrf = await csrfResponse.json();
+
+      const response = await fetch("/logout", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          [csrf.headerName]: csrf.token,
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error("Logout failed");
+      }
+
+      navigate("/employee/login", { replace: true });
+    } catch {
+      setLogoutError("Unable to log out. Please try again.");
+    } finally {
+      setLoggingOut(false);
+    }
+  }
 
   const drawerContent = (
     <Box sx={{ height: "100%", bgcolor: "#FFFFFF" }}>
@@ -155,6 +199,14 @@ function EmployeeLayout() {
             {/* Decorative until notification logic exists */}
             <NotificationsNoneRoundedIcon sx={{ color: "text.secondary" }} />
 
+            <Typography
+              variant="body2"
+              fontWeight={600}
+              sx={{ display: { xs: "none", sm: "block" } }}
+            >
+              {employee.fullName}
+            </Typography>
+
             <Avatar
               sx={{
                 width: 36,
@@ -164,10 +216,34 @@ function EmployeeLayout() {
                 fontWeight: 700,
               }}
             >
-              E
+              {employee.fullName?.charAt(0).toUpperCase() ?? "E"}
             </Avatar>
+
+            <Button
+              variant="text"
+              color="inherit"
+              startIcon={<LogoutRoundedIcon />}
+              disabled={loggingOut}
+              onClick={handleLogout}
+              sx={{
+                textTransform: "none",
+                fontWeight: 600,
+              }}
+            >
+              {loggingOut ? "Logging out..." : "Logout"}
+            </Button>
           </Toolbar>
         </AppBar>
+
+        <Snackbar
+          open={Boolean(logoutError)}
+          autoHideDuration={4000}
+          onClose={() => setLogoutError("")}
+        >
+          <Alert severity="error" onClose={() => setLogoutError("")}>
+            {logoutError}
+          </Alert>
+        </Snackbar>
 
         {/* Active employee page */}
         <Box
@@ -178,7 +254,7 @@ function EmployeeLayout() {
             mx: "auto",
           }}
         >
-          <Outlet />
+          <Outlet context={employee} />
         </Box>
       </Box>
     </Box>

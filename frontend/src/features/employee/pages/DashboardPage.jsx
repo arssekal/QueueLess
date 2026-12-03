@@ -9,6 +9,8 @@ import CurrentlyCalled from "../components/CurrentlyCalled";
 import TicketActions from "../components/TicketActions";
 import WaitingQueueTable from "../components/WaitingQueueTable";
 
+import { useOutletContext } from "react-router-dom";
+
 // Mock data for UI development
 
 const initialQueues = [
@@ -72,6 +74,7 @@ function createMockWaitingTickets(prefix, firstNumber, count) {
 function DashboardPage() {
   const [queues, setQueues] = useState(initialQueues);
   const [selectedQueueId, setSelectedQueueId] = useState(1);
+  const employee = useOutletContext();
 
   const selectedQueue = queues.find((queue) => queue.id === selectedQueueId);
 
@@ -194,8 +197,7 @@ function DashboardPage() {
             alignItems: "end",
           }}
         >
-          <InstitutionInfo institutionName="State University" />
-
+          <InstitutionInfo institutionName={employee.institutionName} />
           <QueueSelector
             queues={queues}
             value={selectedQueueId}

@@ -28,12 +28,8 @@ public class SecurityConfig {
     }
 
     @Bean
-    DaoAuthenticationProvider authenticationProvider(
-            UserDetailsService userDetailsService,
-            PasswordEncoder passwordEncoder) {
-
-        DaoAuthenticationProvider provider =
-                new DaoAuthenticationProvider(userDetailsService);
+    DaoAuthenticationProvider authenticationProvider(UserDetailsService userDetailsService, PasswordEncoder passwordEncoder) {
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
 
         provider.setPasswordEncoder(passwordEncoder);
         return provider;
@@ -89,6 +85,10 @@ public class SecurityConfig {
                     response.sendError(401, "Invalid credentials")
                 )
                 .permitAll()
+            ).logout(logout -> logout
+                .logoutSuccessHandler((request, response, authentication) ->
+                    response.setStatus(204)
+                )
             );
         return http.build();
     }
@@ -108,8 +108,7 @@ public class SecurityConfig {
         ));
         config.setAllowCredentials(true);
 
-        UrlBasedCorsConfigurationSource source =
-                new UrlBasedCorsConfigurationSource();
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
 
         source.registerCorsConfiguration("/**", config);
 
