@@ -70,6 +70,10 @@ public class SecurityConfig {
                     "/api/tickets/*/skip"
                 ).hasRole("EMPLOYEE")
 
+                .requestMatchers(
+                    HttpMethod.GET, "/api/employees/me"
+                ).hasRole("EMPLOYEE")
+
                 .anyRequest().denyAll()
             )
             // Temporary built-in login form.

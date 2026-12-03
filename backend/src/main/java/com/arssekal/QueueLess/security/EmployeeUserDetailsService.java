@@ -20,8 +20,7 @@ public class EmployeeUserDetailsService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(String email)
-            throws UsernameNotFoundException {
+    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
 
         Employee employee = employeeRepository.findByEmail(email)
                 .orElseThrow(() ->
