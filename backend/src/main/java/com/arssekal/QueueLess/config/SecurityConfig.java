@@ -74,12 +74,22 @@ public class SecurityConfig {
                     HttpMethod.GET, "/api/employees/me"
                 ).hasRole("EMPLOYEE")
 
+                .requestMatchers(
+                    HttpMethod.GET, "/api/auth/csrf"
+                ).permitAll()
+
                 .anyRequest().denyAll()
             )
-            // Temporary built-in login form.
-            // React login integration comes next.
-            .formLogin(Customizer.withDefaults());
-
+            
+            .formLogin(form -> form
+                .successHandler((request, response, authentication) ->
+                    response.setStatus(204)
+                )
+                .failureHandler((request, response, exception) ->
+                    response.sendError(401, "Invalid credentials")
+                )
+                .permitAll()
+            );
         return http.build();
     }
 

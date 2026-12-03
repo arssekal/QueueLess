@@ -23,6 +23,8 @@ import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined
 import LoginRoundedIcon from "@mui/icons-material/LoginRounded";
 import loginBackground from "../../../assets/images/login-background.svg";
 
+import { useNavigate } from "react-router-dom";
+
 function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -30,7 +32,11 @@ function LoginPage() {
   const [errors, setErrors] = useState({});
   const [noticeOpen, setNoticeOpen] = useState(false);
 
-  function handleSubmit(event) {
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+  const [loginError, setLoginError] = useState("");
+
+  async function handleSubmit(event) {
     event.preventDefault();
 
     const nextErrors = {};
@@ -44,10 +50,74 @@ function LoginPage() {
     }
 
     setErrors(nextErrors);
+    setLoginError("");
 
-    if (Object.keys(nextErrors).length === 0) {
-      // UI demonstration only.
-      setNoticeOpen(true);
+    if (Object.keys(nextErrors).length > 0) return;
+
+    setLoading(true);
+
+    try {
+      // 1. Get the CSRF token
+      const csrfResponse = await fetch("/api/auth/csrf", {
+        credentials: "include",
+      });
+
+      if (!csrfResponse.ok) {
+        throw new Error("Unable to initialize authentication.");
+      }
+
+      const csrf = await csrfResponse.json();
+
+      // 2. Authenticate through Spring Security
+      const response = await fetch("/login", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          [csrf.headerName]: csrf.token,
+        },
+        body: new URLSearchParams({
+          username: email.trim(),
+          password,
+        }),
+      });
+
+      if (response.status === 401) {
+        setLoginError("Invalid email or password.");
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error("Authentication failed.");
+      }
+
+      // 3. Verify the authenticated session
+      const profileResponse = await fetch("/api/employees/me", {
+        credentials: "include",
+        headers: {
+          Accept: "application/json",
+        },
+      });
+
+      if (
+        !profileResponse.ok ||
+        !profileResponse.headers
+          .get("content-type")
+          ?.includes("application/json")
+      ) {
+        throw new Error("Unable to verify your session.");
+      }
+
+      // Authentication confirmed by the backend
+      navigate("/employee/dashboard", { replace: true });
+    } catch (error) {
+      setLoginError(
+        error.message === "Unable to verify your session."
+          ? error.message
+          : "Unable to sign in. Please try again.",
+      );
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -255,24 +325,23 @@ function LoginPage() {
                   />
                 </Stack>
 
+                {loginError && <Alert severity="error">{loginError}</Alert>}
+
                 <Button
                   type="submit"
                   variant="contained"
                   fullWidth
                   size="large"
+                  disabled={loading}
                   startIcon={<LoginRoundedIcon />}
                   sx={{
                     mt: 1,
                     py: 1.5,
                     borderRadius: 2.5,
-                    fontSize: "1rem",
                     background: "linear-gradient(135deg, #1769EE, #0645BF)",
-                    "&:hover": {
-                      background: "linear-gradient(135deg, #0755D6, #063A99)",
-                    },
                   }}
                 >
-                  Log In
+                  {loading ? "Signing in..." : "Log In"}
                 </Button>
               </Stack>
             </Box>

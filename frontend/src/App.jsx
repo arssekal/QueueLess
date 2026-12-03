@@ -10,6 +10,8 @@ import EmployeeLayout from "./components/layout/EmployeeLayout";
 import DashboardPage from "./features/employee/pages/DashboardPage";
 import LoginPage from "./features/employee/pages/LoginPage";
 
+import ProtectedEmployeeRoute from "./features/employee/components/ProtectedEmployeeRoute";
+
 function App() {
   return (
     <BrowserRouter>
@@ -28,8 +30,10 @@ function App() {
           />
         </Route>
 
-        <Route path="employee" element={<EmployeeLayout />}>
-          <Route path="dashboard" element={<DashboardPage />} />
+        <Route element={<ProtectedEmployeeRoute />}>
+          <Route path="employee" element={<EmployeeLayout />}>
+            <Route path="dashboard" element={<DashboardPage />} />
+          </Route>
         </Route>
 
         <Route path="/employee/login" element={<LoginPage />} />
