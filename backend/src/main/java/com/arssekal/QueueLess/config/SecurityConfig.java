@@ -71,6 +71,10 @@ public class SecurityConfig {
                 ).hasRole("EMPLOYEE")
 
                 .requestMatchers(
+                    HttpMethod.GET, "/api/employees/me/services"
+                ).hasRole("EMPLOYEE")
+
+                .requestMatchers(
                     HttpMethod.GET, "/api/auth/csrf"
                 ).permitAll()
 
