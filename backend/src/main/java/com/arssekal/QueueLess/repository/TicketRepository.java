@@ -36,4 +36,9 @@ public interface TicketRepository extends JpaRepository<Ticket, Long>{
         Queue queue,
         TicketStatus status
     );
+    
+    long countByQueueAndStatus(
+        Queue queue,
+        TicketStatus status
+    );
 }

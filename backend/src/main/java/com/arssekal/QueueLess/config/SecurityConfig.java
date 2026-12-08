@@ -78,6 +78,11 @@ public class SecurityConfig {
                     HttpMethod.GET, "/api/auth/csrf"
                 ).permitAll()
 
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/employees/me/queues/*/snapshot"
+                ).hasRole("EMPLOYEE")
+
                 .anyRequest().denyAll()
             )
             

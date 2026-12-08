@@ -14,4 +14,9 @@ public interface QueueRepository extends JpaRepository<Queue, Long> {
     Optional<Queue> findById(Long queueId);
 
     Optional<Queue> findQueueById(Long queueId);
+
+    Optional<Queue> findByIdAndService_Institution_Id(
+        Long queueId,
+        Long institutionId
+    );
 }
