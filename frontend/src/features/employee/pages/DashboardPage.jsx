@@ -12,6 +12,10 @@ import { useNavigate, useOutletContext } from "react-router-dom";
 import InstitutionInfo from "../components/InstitutionInfo";
 import QueueSelector from "../components/QueueSelector";
 import QueueStatusControl from "../components/QueueStatusControl";
+import StatsCard from "../components/StatsCard";
+import CurrentlyCalled from "../components/CurrentlyCalled";
+import WaitingQueueTable from "../components/WaitingQueueTable";
+import TicketActions from "../components/TicketActions";
 
 function DashboardPage() {
   const employee = useOutletContext();
@@ -19,9 +23,24 @@ function DashboardPage() {
 
   const [queues, setQueues] = useState([]);
   const [selectedQueueId, setSelectedQueueId] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
 
+  const [servicesLoading, setServicesLoading] = useState(true);
+  const [servicesError, setServicesError] = useState("");
+
+  const [snapshot, setSnapshot] = useState(null);
+  const [snapshotLoading, setSnapshotLoading] = useState(false);
+  const [snapshotError, setSnapshotError] = useState("");
+
+
+  function handleQueueChange(queueId) {
+    setSelectedQueueId(Number(queueId));
+    setSnapshot(null);
+    setSnapshotError("");
+    setSnapshotLoading(true);
+  }
+
+
+  // Load queues belonging to the employee's institution.
   useEffect(() => {
     const controller = new AbortController();
 
@@ -30,15 +49,8 @@ function DashboardPage() {
         const response = await fetch("/api/employees/me/services", {
           credentials: "include",
           signal: controller.signal,
-          headers: {
-            Accept: "application/json",
-          },
+          headers: { Accept: "application/json" },
         });
-
-        if (response.status === 401 || response.status === 403) {
-          navigate("/employee/login", { replace: true });
-          return;
-        }
 
         if (!response.ok) {
           throw new Error("Unable to load services.");
@@ -51,27 +63,30 @@ function DashboardPage() {
         }
 
         const mappedQueues = data
-        .filter((service) => service.queueId != null)
-        .map((service) => ({
-          id: service.queueId,
-          serviceId: service.serviceId,
-          name: service.serviceName,
-          status: service.queueStatus,
-        }));
+          .filter((service) => service.queueId != null)
+          .map((service) => ({
+            id: service.queueId,
+            serviceId: service.serviceId,
+            name: service.serviceName,
+            status: service.queueStatus,
+          }));
 
         if (!controller.signal.aborted) {
           setQueues(mappedQueues);
-          setSelectedQueueId(
-            mappedQueues.find((queue) => queue.id != null)?.id ?? "",
-          );
+          const firstQueueId = mappedQueues[0]?.id ?? "";
+
+          setSelectedQueueId(firstQueueId);
+          setSnapshot(null);
+          setSnapshotError("");
+          setSnapshotLoading(firstQueueId !== "");
         }
-      } catch (err) {
+      } catch {
         if (!controller.signal.aborted) {
-          setError(err.message);
+          setServicesError("Unable to load institution services.");
         }
       } finally {
         if (!controller.signal.aborted) {
-          setLoading(false);
+          setServicesLoading(false);
         }
       }
     }
@@ -79,9 +94,76 @@ function DashboardPage() {
     loadServices();
 
     return () => controller.abort();
-  }, [navigate]);
+  }, []);
+
+  // Load the selected queue's real database state.
+  useEffect(() => {
+    if (selectedQueueId === "") return;
+
+    const controller = new AbortController();
+
+    async function loadSnapshot() {
+      try {
+        const response = await fetch(
+          `/api/employees/me/queues/${selectedQueueId}/snapshot`,
+          {
+            credentials: "include",
+            signal: controller.signal,
+            headers: { Accept: "application/json" },
+          },
+        );
+
+        if (!response.ok) {
+          throw new Error("Unable to load queue data.");
+        }
+
+        const data = await response.json();
+
+        if (data.queueId !== selectedQueueId) {
+          throw new Error("Unexpected queue response.");
+        }
+
+        if (!controller.signal.aborted) {
+          setSnapshot(data);
+          setSnapshotError("");
+        }
+      } catch {
+        if (!controller.signal.aborted) {
+          setSnapshotError("Unable to load queue data.");
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setSnapshotLoading(false);
+        }
+      }
+    }
+
+    loadSnapshot();
+
+    return () => controller.abort();
+  }, [selectedQueueId]);
 
   const selectedQueue = queues.find((queue) => queue.id === selectedQueueId);
+
+  // Current backend numbers are numeric, without a letter prefix.
+  const formatTicket = (ticket) =>
+    ticket
+      ? {
+          ...ticket,
+          displayNumber: String(ticket.ticketNumber),
+        }
+      : null;
+
+  const calledTicket = formatTicket(snapshot?.currentlyCalled);
+
+  const waitingTickets = snapshot?.waitingTickets.map(formatTicket) ?? [];
+
+  const showSnapshot =
+    !servicesLoading &&
+    !servicesError &&
+    !snapshotLoading &&
+    !snapshotError &&
+    snapshot !== null;
 
   return (
     <Stack spacing={3}>
@@ -89,17 +171,12 @@ function DashboardPage() {
         <Typography variant="h4" fontWeight={800}>
           Queue Dashboard
         </Typography>
-
         <Typography color="text.secondary">
-          Manage queues, serve visitors, and track service activity.
+          Manage queues and monitor service activity.
         </Typography>
       </Box>
 
-      {error && (
-        <Alert severity="error" role="alert">
-          {error}
-        </Alert>
-      )}
+      {servicesError && <Alert severity="error">{servicesError}</Alert>}
 
       <Paper
         elevation={0}
@@ -126,14 +203,14 @@ function DashboardPage() {
           <QueueSelector
             queues={queues}
             value={selectedQueueId}
-            onChange={setSelectedQueueId}
-            disabled={loading || Boolean(error)}
+            onChange={handleQueueChange}
+            disabled={servicesLoading || Boolean(servicesError)}
           />
 
-          {selectedQueue?.status && (
+          {showSnapshot && (
             <QueueStatusControl
-              key={selectedQueue.id}
-              status={selectedQueue.status}
+              key={selectedQueueId}
+              status={snapshot.queueStatus}
               onStatusChange={() => {}}
               disabled
             />
@@ -141,30 +218,69 @@ function DashboardPage() {
         </Box>
       </Paper>
 
-      {loading ? (
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "center",
-            py: 6,
-          }}
-        >
-          <CircularProgress aria-label="Loading services" />
+      {(servicesLoading || snapshotLoading) && (
+        <Box sx={{ display: "flex", justifyContent: "center", py: 6 }}>
+          <CircularProgress aria-label="Loading queue" />
         </Box>
-      ) : !error && queues.length === 0 ? (
+      )}
+
+      {!servicesLoading && !servicesError && queues.length === 0 && (
         <Alert severity="info">
-          No services are assigned to your institution.
+          No queues are configured for your institution.
         </Alert>
-      ) : !error && selectedQueueId === "" ? (
-        <Alert severity="info">
-          No active queue is configured for these services.
-        </Alert>
-      ) : !error ? (
-        <Alert severity="info">
-          Managing {selectedQueue.name}. Queue statistics and ticket actions
-          will be connected in the next step.
-        </Alert>
-      ) : null}
+      )}
+
+      {snapshotError && <Alert severity="error">{snapshotError}</Alert>}
+
+      {showSnapshot && (
+        <>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: {
+                xs: "1fr",
+                sm: "repeat(2, minmax(0, 1fr))",
+                lg: "repeat(3, minmax(0, 1fr))",
+              },
+              gap: 3,
+            }}
+          >
+            <StatsCard type="waiting" value={snapshot.waitingCount} />
+            <StatsCard type="completed" value={snapshot.completedCount} />
+            <StatsCard type="skipped" value={snapshot.skippedCount} />
+          </Box>
+
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: {
+                xs: "minmax(0, 1fr)",
+                lg: "repeat(2, minmax(0, 1fr))",
+              },
+              gap: 3,
+              alignItems: "stretch",
+            }}
+          >
+            <CurrentlyCalled
+              ticket={calledTicket}
+              actions={
+                <TicketActions
+                  currentlyCalled={calledTicket}
+                  hasWaitingTickets={waitingTickets.length > 0}
+                  loading
+                />
+              }
+            />
+
+            <WaitingQueueTable tickets={waitingTickets} />
+          </Box>
+
+          <Typography variant="caption" color="text.secondary">
+            Showing database data for {selectedQueue?.name}. Updates are loaded
+            when a queue is selected or the page is refreshed.
+          </Typography>
+        </>
+      )}
     </Stack>
   );
 }
